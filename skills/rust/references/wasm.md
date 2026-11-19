@@ -71,7 +71,7 @@ All of these were checked in headless Chromium:
 | Call | What happens | Use instead |
 |---|---|---|
 | `std::time::Instant::now()` | compiles, **panics at runtime** | `web_time::Instant` (drop-in) |
-| `std::time::SystemTime::now()` | compiles, **panics at runtime** | `web_time::SystemTime` |
+| `std::time::SystemTime::now()` | compiles, **panics at runtime** | `web_time::SystemTime`; for dates and zones, `jiff` with its `js` feature ([`time.md`](time.md)) |
 | `std::thread::spawn` | `Builder::spawn` returns `Unsupported`; `spawn` panics | `spawn_local`, or a Web Worker |
 | `println!`, `eprintln!` | **silently discarded** | `web_sys::console::log_1`, or `tracing-wasm` |
 | `std::fs`, `std::net`, `std::process` | unsupported | `fetch` (`gloo-net`), `localStorage`, ... |
